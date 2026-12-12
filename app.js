@@ -67,6 +67,7 @@ function show(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.querySelector("#"+page).classList.remove("hidden");
  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
  document.querySelector("#pageTitle").textContent=page[0].toUpperCase()+page.slice(1);
+ if(window.matchMedia("(max-width:850px)").matches) window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelector("#loginForm").onsubmit=e=>{e.preventDefault();document.querySelector("#login").classList.add("hidden");document.querySelector("#app").classList.remove("hidden");document.querySelector("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});render()};
 document.querySelector("#logout").onclick=()=>{document.querySelector("#app").classList.add("hidden");document.querySelector("#login").classList.remove("hidden")};
