@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trustlink Financials — Branch Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">TL</div>
+    <h1>Trustlink Financials</h1>
+    <p class="muted">Branch & Transaction Management System</p>
+    <form id="loginForm">
+      <label>Email / Employee ID<input id="loginId" value="admin@trustlink.local" required></label>
+      <label>Password<input id="password" type="password" value="admin123" required></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p class="demo-note">Prototype login: admin@trustlink.local / admin123</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><span>TL</span><div><b>Trustlink</b><small>Financials</small></div></div>
+    <nav>
+      <button data-page="dashboard" class="nav active">Dashboard</button>
+      <button data-page="transactions" class="nav">Transactions</button>
+      <button data-page="branches" class="nav">Branches</button>
+      <button data-page="employees" class="nav">Employees</button>
+      <button data-page="reconciliation" class="nav">Reconciliation</button>
+      <button data-page="audit" class="nav">Audit Log</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="user-box"><strong>Administrator</strong><small>System Admin</small></div>
+      <button id="logout" class="logout">Log out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><h2 id="pageTitle">Dashboard</h2><span id="today"></span></div>
+      <button class="primary" id="quickTxn">+ New Transaction</button>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="cards">
+        <div class="card"><span>Today's Transactions</span><strong id="statCount">0</strong></div>
+        <div class="card"><span>Total Transaction Value</span><strong id="statValue">MWK 0</strong></div>
+        <div class="card"><span>Active Branches</span><strong id="statBranches">0</strong></div>
+        <div class="card"><span>Open Alerts</span><strong id="statAlerts">0</strong></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-head"><h3>Branch activity</h3></div><div id="branchActivity"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Recent transactions</h3></div><div id="recent"></div></div>
+      </div>
+    </section>
+
+    <section id="transactions" class="page hidden">
+      <div class="panel">
+        <div class="panel-head"><h3>Record transaction</h3></div>
+        <form id="txnForm" class="form-grid">
+          <label>Branch<select id="txnBranch" required></select></label>
+          <label>Employee<select id="txnEmployee" required></select></label>
+          <label>Provider<select id="provider"><option>TNM</option><option>Airtel Money</option><option>National Bank</option><option>FDH Bank</option><option>NBS Bank</option><option>Other</option></select></label>
+          <label>Type<select id="txnType"><option>Deposit</option><option>Withdrawal</option><option>Payment</option></select></label>
+          <label>Amount (MWK)<input id="amount" type="number" min="1" required></label>
+          <label>Reference number<input id="reference" required></label>
+          <label class="full">Customer reference (optional)<input id="customerRef"></label>
+          <button class="primary" type="submit">Save Transaction</button>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><h3>Transaction history</h3><input id="txnSearch" class="search" placeholder="Search reference, employee or branch"></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Branch</th><th>Employee</th><th>Provider</th><th>Type</th><th>Amount</th><th>Status</th><th>Time</th></tr></thead><tbody id="txnTable"></tbody></table></div></div>
+    </section>
+
+    <section id="branches" class="page hidden">
+      <div class="panel"><div class="panel-head"><h3>Branches</h3><button class="primary" id="addBranch">+ Add Branch</button></div><div class="table-wrap"><table><thead><tr><th>Branch</th><th>Code</th><th>Manager</th><th>Opening Float</th><th>Status</th></tr></thead><tbody id="branchTable"></tbody></table></div></div>
+    </section>
+
+    <section id="employees" class="page hidden">
+      <div class="panel"><div class="panel-head"><h3>Employees</h3><button class="primary" id="addEmployee">+ Add Employee</button></div><div class="table-wrap"><table><thead><tr><th>Employee ID</th><th>Name</th><th>Branch</th><th>Role</th><th>Status</th></tr></thead><tbody id="employeeTable"></tbody></table></div></div>
+    </section>
+
+    <section id="reconciliation" class="page hidden">
+      <div class="panel"><div class="panel-head"><h3>Branch reconciliation</h3><select id="reconBranch"></select></div><div id="recon"></div></div>
+    </section>
+
+    <section id="audit" class="page hidden">
+      <div class="panel"><div class="panel-head"><h3>Audit log</h3></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditTable"></tbody></table></div></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
